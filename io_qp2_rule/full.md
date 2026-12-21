@@ -294,7 +294,8 @@ E：结束阶段，占用1s。windupwaituntil 对应整个流程结束的时间�
 
 > 注1：该值不会被降低到0以下  
 > 注2：唉机心专杀都能整出来，可以宣布是机心的胜利了，Garbo你在干什么啊Garbo（  
-> 注3：上述所有条件都已经被机心的拓展版本攻克，虽然要多学一些变化
+> 注3：上述所有条件都已经被机心的拓展版本攻克，虽然要多学一些变化  
+> 注4：【rAS】的spin0不会触发S/Z spin消除位置相关机制
 
 当`连续抵消`达到一定值后，原本的7-bag序列会被修改，向每包添加额外方块：
 - 20: O块
@@ -498,7 +499,7 @@ Mod总共有9个，每个都对应一个特殊效果可以独立开关，在背�
 
 本文档中的`困难模式`指开【EX】或任意【rXX】
 
-### 【EX】 Expert 专家 （皇帝 The Emperor）
+### 【EX】 Expert Mode 专家 （皇帝 The Emperor）
 
 > A display of power for those willing to bear its burden.  
 > 为那些愿意承受其重负的人而准备的力量的展现。
@@ -509,14 +510,14 @@ Mod总共有9个，每个都对应一个特殊效果可以独立开关，在背�
 - 移除垃圾上涨动画，瞬间出现（和TL一样）
 - 移除“处于危险中”减少`受击权重`的机制
 
-### 【NH】 Nohold 无暂存 （节制 Temperance）
+### 【NH】 No Hold 无暂存 （节制 Temperance）
 
 > Use each piece as they come and embrace the natural flow of stacking.  
 > 跟随序列的流动，拥抱自然的堆叠。
 
 - 禁用暂存
 
-### 【MS】 Messy 混乱 （命运之轮 Wheel of Fortune）
+### 【MS】 Messier Garbage 混乱垃圾 （命运之轮 Wheel of Fortune）
 
 > The only constant in life is change.  
 > 生活中永恒不变的就是变化。
@@ -532,7 +533,7 @@ Mod总共有9个，每个都对应一个特殊效果可以独立开关，在背�
 - 重力显著增加，每到达新的一层时下落速度额外增加，除了开局 +0.48 也就是从0.02g变为0.5g外，其余楼层都 +0.3g（格/帧）
 - 每层的锁定延迟为：30, 29, 28, 27, 26, 24, 22, 20, 18, 16 （帧）
 
-### 【VL】 Volatile 双倍 （力量 Strength）
+### 【VL】 Volatile Garbage 双倍垃圾 （力量 Strength）
 
 > Match great obstacles with greater determination.  
 > 面对巨大的障碍，拿出更大的决心。
@@ -542,7 +543,7 @@ Mod总共有9个，每个都对应一个特殊效果可以独立开关，在背�
 > 可以大致认为是从场地底部升起的垃圾行数量翻倍
 > 由于只是让垃圾行的数量直接增加，所以变相地降低了垃圾混乱度，所以此Mod可以加快前期爬楼进度，不过后期威胁太大所以好不好得看具体在打什么项目
 
-### 【DH】 Doublehole 双洞 （恶魔 The Devil）
+### 【DH】 Double Hole Garbage 双洞垃圾 （恶魔 The Devil）
 
 > Redefine your limits or succumb to his chains.  
 > 突破你的极限，或是屈服于他的枷锁。
@@ -557,7 +558,7 @@ Mod总共有9个，每个都对应一个特殊效果可以独立开关，在背�
 - 自己放置的方块会隐形
 - 整个场地每5秒闪烁一次
 
-### 【AS】 Allspin 全旋 （魔法师 The Magician）
+### 【AS】 All-Spin 全旋 （魔法师 The Magician）
 
 > Inspiration is nothing short of magic.  
 > 涌现的灵感无异于魔法。
@@ -730,7 +731,7 @@ Mod总共有9个，每个都对应一个特殊效果可以独立开关，在背�
 
 另外如果有些成就项目没怎么打过的话也可以顺便打一打，比如`【EX】【NH】【DH】`，就可以把第一轮四个mod中的`【DH】`拿走放到第二轮里，刷得更有意义一些
 
-### rEX 逆位专家 （暴君 The Tyrant）
+### 【rEX】 The Tyrant 暴君 （逆位专家）
 
 > Fear, oppression, and limitless ambition.  
 > 恐惧、压迫和无限的野心。
@@ -770,7 +771,7 @@ Mod总共有9个，每个都对应一个特殊效果可以独立开关，在背�
 | 11:00 | 垃圾行彻底混乱(获得`全散`效果)               | 革命拉开了帷幕…     | THE REVOLUTION HAS BEGUN… garbage received becomes much messier |
 | 12:00 | +12行实心垃圾(共20)                          | 时代的终结。        | THE END OF AN ERA. +12 PERMANENT LINES                          |
 
-### rNH 逆位无暂存 （禁欲 Asceticism）
+### 【rNH】 Asceticism 禁欲 （逆位无暂存）
 
 > A detachment from even that which is moderate.  
 > 对哪怕是中庸之物的疏离。
@@ -782,7 +783,7 @@ Mod总共有9个，每个都对应一个特殊效果可以独立开关，在背�
 - Spin全都计为Mini（基础攻击为`消行数-1`）
 - 垃圾行都变成2宽的样式
 
-### rMS 逆位混乱 （铅骰 Loaded Dice）
+### 【rMS】 Loaded Dice 铅骰 （逆位混乱垃圾）
 
 > In a rigged game, your mind is the only fair advantage.  
 > 在被操纵的游戏中，你的头脑是唯一合理的优势。
@@ -809,14 +810,14 @@ Mod总共有9个，每个都对应一个特殊效果可以独立开关，在背�
 ..........
 ```
 
-### rGV 逆位重力 （自由落体 Freefall）
+### 【rGV】 Freefall 自由落体 （逆位重力）
 
 > The ground you stood on never existed in the first place.  
 > 你所站立的地面从始至终都不存在。
 
 - 从一开局起就20G，每层的锁定延迟为：24, 22, 20, 18, 16, 15, 14, 13, 12, 11 （帧）
 
-### rVL 逆位双倍 （顽抗 Last Stand）
+### 【rVL】 Last Stand 顽抗 （逆位双倍垃圾）
 
 > Strength isn't necessary for those with nothing to lose.  
 > 对那些一无所有的人而言，力量并非必需。
@@ -826,7 +827,7 @@ Mod总共有9个，每个都对应一个特殊效果可以独立开关，在背�
 - 垃圾行孔洞位置有两个预告
 - `垃圾易挖度`锁定在一个很高的值，且永远开启`垃圾集中`
 
-### rDH 逆位双洞 （天谴 Damnation）
+### 【rDH】 Damnation 天谴 （逆位双洞垃圾）
 
 > Neither the freedom of life or peace of death.  
 > 生无自由，死无宁静。
@@ -841,7 +842,7 @@ Mod总共有9个，每个都对应一个特殊效果可以独立开关，在背�
 - 启用`垃圾行保护`（呃…不是固定有4行吗）
 - 重力不再随时间增长
 
-### rIN 逆位隐形 （流亡者 The Exile）
+### 【rIN】 The Exile 流亡者 （逆位隐形）
 
 > Never underestimate blind faith.  
 > 永远不要低估盲目的信仰。
@@ -850,14 +851,14 @@ Mod总共有9个，每个都对应一个特殊效果可以独立开关，在背�
 - 垃圾行只能看到最浅层的三行
 - 开局会收系统3行垃圾
 
-### rAS 逆位全旋 （邪术师 The Warlock）
+### 【rAS】 The Warlock 邪术师 （逆位全旋）
 
 > Into realms beyond heaven and earth.  
 > 踏入超脱天地之境界。
 
 - 所有非Spin消除称为“Void”，无攻击
 - 更苛刻的连续相同消除惩罚：只记录Spin不同行数（包括0）或者Void的动作，只要连续两个动作相同就罚20行直接死亡
-- 到达B2Bx4之后：蓄力直接从4开始，B2B加伤改为+2，不消行的Spin也视为一次Spin消除（打出B2B的+2攻击并增加B2B计数）
+- 到达B2Bx4之后：蓄力直接从4开始，B2B加伤改为+2，不消行的Spin也会获得部分消除奖励（2攻击并增加B2B计数）
 - 开局会收系统10行垃圾
 - `垃圾混乱度`增加
 - 启用`垃圾行保护`
@@ -866,7 +867,7 @@ Mod总共有9个，每个都对应一个特殊效果可以独立开关，在背�
 
 ## 特殊Mod
 
-### SB 雪球 （滚雪球 Snowball Board）
+### 【SB】 Snowball Board 雪球场地
 
 > Start with a 4X4 board, then roll it larger and larger.  
 > 从4X4的场地开始，然后把它滚得越来越大。
@@ -876,7 +877,7 @@ Mod总共有9个，每个都对应一个特殊效果可以独立开关，在背�
 - 开局4x4场地
 - 每消除20行时场地宽度和高度各+1，直到20x20后不再增加
 
-### rSB 逆位雪球 （永冻场地 PERMAFROST BOARD）
+### 【rSB】 Permafrost Board 永冻场地 （逆位雪球）
 
 > Immortality achieved through a refusal to melt.  
 > 拒绝消融，铸就不朽。
@@ -885,7 +886,7 @@ Mod总共有9个，每个都对应一个特殊效果可以独立开关，在背�
 
 - 【SB】的基础上把DAS和ARR都强制设为0.3f（当成0就行）
 
-### r2P 逆位双人 （流血之心 Bleeding Hearts）
+### 【r2P】 Bleeding Hearts 流血之心 （逆位双人）
 
 > Even as we bleed, we keep holding on...  
 > 即便已伤痕累累，我们仍紧紧相拥…
@@ -924,7 +925,7 @@ Mod总共有9个，每个都对应一个特殊效果可以独立开关，在背�
 > 该玩法中`垃圾混乱度`只根据疲劳流程和时间决定，原有的机制全都不管了
 > 获得“禁用复活”buff后，复活任务组将固定变成那一条“做不了”的X级任务
 
-### PN 五连 （愚者 The Fool）
+### 【PN】 Pentomino 五连 （愚者 The Fool）
 
 > A journey of one thousand six hundred fifty meters starts with a single step.  
 > 一千六百五十米的旅程始于第一步。
@@ -948,7 +949,7 @@ _9 _7 _1 _0 16 24 __
 15 14 12 _6 23 32 38
 ```
 
-### rPN 逆位五连 （愚蠢的徒劳 A Fool's Errand）
+### 【rPN】 A Fool's Errand 愚蠢的徒劳 （逆位五连）
 
 > You'll never escape who you are.  
 > 你永远无法摆脱你的本性。
@@ -957,7 +958,7 @@ _9 _7 _1 _0 16 24 __
 
 - 【PN】的基础上改成六连块
 
-### MUTATION 变异 （愚者 The Fool）
+### 【MT】 Mutation 变异 （愚者 The Fool）
 
 > Only a fool would commit heresy this blatantly.  
 > 只有蠢人才会如此公然行亵渎之事。
@@ -969,7 +970,10 @@ _9 _7 _1 _0 16 24 __
 - 每上一层楼后会有1包的安全时间无变异块
 - 异形块总共有70种，名称格式为`[原名]-[楼层数]`，例如达到F5后就会解锁`T-5`
 
-### WORKSHOP 玩具作坊 （匠人 The Craftsman）
+### 【WC】 Workshop Crafting 玩具作坊 （匠人 The Craftsman）
+
+> Build toys to climb the tower.  
+> 建造玩具以攀登塔楼。
 
 - 系统会在画面右侧生成一些图案题目，在场地里搭出来时立刻消除图案，免费赠送20点抵消，然后获得经验和发送攻击（见下文表格）。有B2B时攻击和经验+2。完成图案本身也会让B2B+2
 - 禁用通过消行和发送获得经验（抵消依然有0.05）
@@ -984,13 +988,11 @@ _9 _7 _1 _0 16 24 __
 | 4    | 8    | 32   |
 | 5    | 16   | 80   |
 
-
 题目抽选规则：
-- 根据当前楼层，从题目星级序列里按顺序循环抽取星数，到达新的楼层后下一次抽选从当前楼层的第一个图案开始
-- 楼层 ≥7 时，抽到`3星`时有`30%`概率降成`2星`
-- `1-3星`题出现时会保证至少有一种颜色出现在NEXT的前3个或HOLD中，否则不会出现
-- 不会连续出现相同题目，不会出现场地上已经存在的题目
-- 如果没有任何题目满足上述所有条件，强制选择气球图案
+- 根据当前楼层，按顺序从题目星级序列里确定星数，楼层 ≥7 时，抽到`3星`时有`30%`概率降成`2星`，每到达新的楼层后下一次抽选从新楼层列表的第一个值开始
+- 确定星级后从对应星级池开始，如果是`1-3星`题，会保证至少有一种颜色出现在NEXT的前3个或HOLD中，其他图案会被筛掉
+- 上一个完成的题目、场地上已经拼出的题目也筛掉
+- 从池子的剩余图案中随机选择一个，如果空了，绕过一切条件强制选择“气球”图案（题库里的第一个）
 
 | 楼层 | 题目星级序列 |
 | ---- | ------------ |
