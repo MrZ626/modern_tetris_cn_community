@@ -99,7 +99,7 @@
 ### 经验流失
 
 经验会随时间自然流失，每帧减少 `mul*(等级^2+等级)/3600` 点  
-其中的mul为：单人正常=3，开【(r)EX】或【r2P】时=5；双人时=3+专家人数
+其中的mul为：单人正常=3，开【(r)EX】或【r2P】时=5；双人时=3+专家模式人数
 
 当经验小于0时候降级，然后*增加*上一级的满经验数
 
@@ -139,10 +139,8 @@
 |   25   |     100      |   3.08   |   32.5   |       1.85        |       54.17       |
 |   26   |     104      |   2.96   |   35.1   |       1.78        |       58.50       |
 
-> 注：按公式可算出，如果完全放置不动，在等级R的满经验状态下本级可自然爬升`20R/(R+1)`米（后面几乎就是20），专家则是`12R/(R+1)`米（后面就12）
-
-> 注2：如果从超高的等级开始，你可以通过经验流失和跳级机制，每帧向下跳若干级并一路掉到负数！实验结论是在空经验条的前提下以6457级或以上开始，最终就会停在负数级和0经验，此时如果你再执行任意获得经验的动作，就会继续每帧向下掉级并疯狂加速……作为一名爬塔者我觉得这太酷了，科技并带着趣味
-
+> 注1：按公式可算出，如果完全放置不动，在等级R的满经验状态下本级可自然爬升`20R/(R+1)`米（后面几乎就是20），【(r)EX】下则是`12R/(R+1)`米（后面就12）  
+> 注2：如果从超高的等级开始，你可以通过经验流失和跳级机制，每帧向下跳若干级并一路掉到负数！实验结论是在空经验条的前提下以6457级或以上开始，最终就会停在负数级和0经验，此时如果你再执行任意获得经验的动作，就会继续每帧向下掉级并疯狂加速……作为一名爬塔者我觉得这太酷了，科技并带着趣味  
 > 注3：如果你从特定的等级开始，甚至可能会得到nan级，危险操作，未成年人请勿尝试，不知道会不会把服务器炸了
 
 ### 外观
@@ -187,7 +185,7 @@
 
 （`困难模式`下禁用）每0.25秒检查一次：若场地最高占用行+红条高度≥16，`受击权重`临时减1.5，脱离后1.5会加回来。
 
-### 随时间增加 （7分钟封顶翻一倍）
+### 随时间增加
 
 当时间达到3/5/7分钟时`受击权重`+1
 
@@ -295,7 +293,7 @@ E：结束阶段，占用1s。windupwaituntil 对应整个流程结束的时间�
 > 注1：该值不会被降低到0以下  
 > 注2：唉机心专杀都能整出来，可以宣布是机心的胜利了，Garbo你在干什么啊Garbo（  
 > 注3：上述所有条件都已经被机心的拓展版本攻克，虽然要多学一些变化  
-> 注4：【rAS】的spin0不会触发S/Z spin消除位置相关机制
+> 注4：【rAS】的spin0不会触发S/Z/J/L spin消除位置相关机制
 
 当`连续抵消`达到一定值后，原本的7-bag序列会被修改，向每包添加额外方块：
 - 20: O块
@@ -304,7 +302,7 @@ E：结束阶段，占用1s。windupwaituntil 对应整个流程结束的时间�
 - 50: L/J随机一块，T/I随机一块
 - 60: S/Z随机一块
 
-> 注：开启【VL】时抵消量翻倍了所以上述阈值也调整到了两倍，但一次性的i5仍在40触发  
+> 注1：开启【VL】时抵消量翻倍了所以上述阈值也调整到了两倍，但一次性的i5仍在40触发  
 > 注2：i5的踢墙表和i4相同，但把所有的x轴偏移的1改成了2
 
 还会缩短垃圾行等待时间，详见`垃圾行等待时间`章节  
@@ -399,8 +397,8 @@ E：结束阶段，占用1s。windupwaituntil 对应整个流程结束的时间�
 影响垃圾行洞位置连续的概率。该值越大，新垃圾行洞位置越容易变化
 
 TETR.IO中垃圾行的混乱度由两个数字决定：  
-间断洞位改变概率：“同一段垃圾中每一行有X%的概率重抽位置”  
-连续洞位改变概率：“不同段垃圾行有Y%的概率重抽位置”
+连续洞位改变概率：“同一段垃圾中每一行有X%的概率重抽位置”  
+间断洞位改变概率：“不同段垃圾行有Y%的概率重抽位置”
 
 在TL中X=0%，Y=100%，也就是同段垃圾一定在同列，不同段几乎一定不同列（重抽到同一个位置就不变，10%）  
 而在qp2中这两个数就不这么极端了，所以你会感觉qp2中垃圾行洞的位置似乎和几段垃圾行关系不大
@@ -471,7 +469,7 @@ TETR.IO中垃圾行的混乱度由两个数字决定：
 
 > 由于垃圾行要切换两次才进入激活状态，故代码中的数据是上表中的一半
 
-> 公式：普通 `165-15*层数` 帧，专家 `66-6*层数` 帧
+> 公式：普通 `165-15*层数` 帧，【(r)EX】 `66-6*层数` 帧
 
 ### 抵消惩罚（没想到吧，这里也有）
 
@@ -481,25 +479,25 @@ TETR.IO中垃圾行的混乱度由两个数字决定：
 
 为了防止一局游戏过长，从8分钟开始每分钟会获得一个负面效果
 
-| 时间  | 负面效果           | 文本              | 原始文本                                           |
-| ----- | ------------------ | ----------------- | -------------------------------------------------- |
-| 8:00  | +2行实心垃圾       | 疲劳开始侵蚀…     | FATIGUE SETS IN… +2 PERMANENT LINES                |
-| 9:00  | +25%受击倍率       | 你的身体变得虚弱… | YOUR BODY GROWS WEAK… receive 25% more garbage     |
-| 10:00 | +3行实心垃圾(共5)  | 所有感官混为一团… | ALL SENSES BLUR TOGETHER… +3 PERMANENT LINES       |
-| 11:00 | +25%受击倍率       | 你的意识开始消逝… | YOUR CONSCIOUSNESS FADES… receive 25% more garbage |
-| 12:00 | +5行实心垃圾(共10) | 结束了。          | THIS IS THE END. +5 PERMANENT LINES                |
+| 时间  | 负面效果           | 文本              | 原始文本                                                  |
+| ----- | ------------------ | ----------------- | --------------------------------------------------------- |
+| 8:00  | +2行实心垃圾       | 疲劳开始侵蚀…     | **FATIGUE SETS IN…**<br>+2 PERMANENT LINES                |
+| 9:00  | +25%受击倍率       | 你的身体变得虚弱… | **YOUR BODY GROWS WEAK…**<br>receive 25% more garbage     |
+| 10:00 | +3行实心垃圾(共5)  | 所有感官混为一团… | **ALL SENSES BLUR TOGETHER…**<br>+3 PERMANENT LINES       |
+| 11:00 | +25%受击倍率       | 你的意识开始消逝… | **YOUR CONSCIOUSNESS FADES…**<br>receive 25% more garbage |
+| 12:00 | +5行实心垃圾(共10) | 结束了。          | **THIS IS THE END.**<br>+5 PERMANENT LINES                |
 
-> 【rEX】时疲劳效果不同，详见后文
+> 【rEX】和【r2P】时疲劳效果不同，详见后文
 
 ## Mod
 
-Mod是在游戏开始前可选的主动增加游戏难度的方式，基本只有坏处没有好处，但是开启Mod（或特定的Mod组合）后爬到特定高度可以获取成就
+Mod是在游戏开始前可选开启的主动增加游戏难度的规则包，大体上只会提升难度，但是开启Mod（或特定的Mod组合）后爬到特定高度可以获取成就
 
 Mod总共有9个，每个都对应一个特殊效果可以独立开关，在背景设定中呈现为塔罗牌，后文会在每个Mod的名称后注明，章节最后也有一个表格用于速查
 
 本文档中的`困难模式`指开【EX】或任意【rXX】
 
-### 【EX】 Expert Mode 专家 （皇帝 The Emperor）
+### 【EX】 Expert Mode 专家模式 （皇帝 The Emperor）
 
 > A display of power for those willing to bear its burden.  
 > 为那些愿意承受其重负的人而准备的力量的展现。
@@ -688,9 +686,9 @@ Mod总共有9个，每个都对应一个特殊效果可以独立开关，在背�
 
 ## Mod组合
 
-- 【NH】【GV】 A Modern Classic 流行的经典
+- 【NH】【GV】 A Modern Classic 现代化的经典
     - “经典块”普遍没有Hold，且主要考察高重力
-- 【NH】【AS】 The Starving Artist 饥饿艺术家
+- 【NH】【AS】 The Starving Artist 挨饿艺术家
     - 无Hold会让搭建Allspin需要更多的预判，否则经常搭出来了没有对应的块
 - 【GV】【IN】 The Grandmaster 特级大师
     - 出处为TGM系列(Tetris The Grand Master)，考察高重力+隐形
@@ -731,7 +729,7 @@ Mod总共有9个，每个都对应一个特殊效果可以独立开关，在背�
 
 另外如果有些成就项目没怎么打过的话也可以顺便打一打，比如`【EX】【NH】【DH】`，就可以把第一轮四个mod中的`【DH】`拿走放到第二轮里，刷得更有意义一些
 
-### 【rEX】 The Tyrant 暴君 （逆位专家）
+### 【rEX】 The Tyrant 暴君 （逆位专家模式）
 
 > Fear, oppression, and limitless ambition.  
 > 恐惧、压迫和无限的野心。
@@ -761,15 +759,15 @@ Mod总共有9个，每个都对应一个特殊效果可以独立开关，在背�
 > `等级`和spm仅供大致参考，实际游玩中抵消不计入spm所以基本做不到，5/6层后基本必须靠三位数的蓄力攻击才能继续往上爬
 > 游玩时下落看起来有加速度，只是视觉效果，实际还是匀速的
 
-| 时间  | 负面效果                                     | 文本                | 原始文本                                                        |
-| ----- | -------------------------------------------- | ------------------- | --------------------------------------------------------------- |
-| 6:00  | 垃圾行更混乱(禁用`受击保护`带来的混乱度减免) | 你的权力开始流逝…   | YOUR POWER SLIPS… garbage received becomes messier              |
-| 7:00  | +25%受击倍率                                 | 流言开始大肆传播…   | WHISPERS OF DISCONTENT SPREAD… receive 25% more garbage         |
-| 8:00  | +3行实心垃圾                                 | 示威人群涌上街头…   | PROTESTERS LINE THE STREETS… +3 PERMANENT LINES                 |
-| 9:00  | +25%受击倍率                                 | 昔日同盟背叛了你…   | YOUR CLOSEST ALLIES DEFECT… receive 25% more garbage            |
-| 10:00 | +5行实心垃圾(共8)                            | 偏执遮蔽了你的理性… | PARANOIA CLOUDS YOUR JUDGEMENT… +5 PERMANENT LINES              |
-| 11:00 | 垃圾行彻底混乱(获得`全散`效果)               | 革命拉开了帷幕…     | THE REVOLUTION HAS BEGUN… garbage received becomes much messier |
-| 12:00 | +12行实心垃圾(共20)                          | 时代的终结。        | THE END OF AN ERA. +12 PERMANENT LINES                          |
+| 时间  | 负面效果                                     | 文本                | 原始文本                                                               |
+| ----- | -------------------------------------------- | ------------------- | ---------------------------------------------------------------------- |
+| 6:00  | 垃圾行更混乱(禁用`受击保护`带来的混乱度减免) | 你的权力开始流逝…   | **YOUR POWER SLIPS…**<br>garbage received becomes messier              |
+| 7:00  | +25%受击倍率                                 | 流言开始大肆传播…   | **WHISPERS OF DISCONTENT SPREAD…**<br>receive 25% more garbage         |
+| 8:00  | +3行实心垃圾                                 | 示威人群涌上街头…   | **PROTESTERS LINE THE STREETS…**<br>+3 PERMANENT LINES                 |
+| 9:00  | +25%受击倍率                                 | 昔日同盟背叛了你…   | **YOUR CLOSEST ALLIES DEFECT…**<br>receive 25% more garbage            |
+| 10:00 | +5行实心垃圾(共8)                            | 偏执遮蔽了你的理性… | **PARANOIA CLOUDS YOUR JUDGEMENT…**<br>+5 PERMANENT LINES              |
+| 11:00 | 垃圾行彻底混乱(获得`全散`效果)               | 革命拉开了帷幕…     | **THE REVOLUTION HAS BEGUN…**<br>garbage received becomes much messier |
+| 12:00 | +12行实心垃圾(共20)                          | 时代的终结。        | **THE END OF AN ERA.**<br>+12 PERMANENT LINES                          |
 
 ### 【rNH】 Asceticism 禁欲 （逆位无暂存）
 
@@ -900,27 +898,27 @@ Mod总共有9个，每个都对应一个特殊效果可以独立开关，在背�
 - `等级上限`限制为4（默认值99999，相当于无限制）
 - 特殊的疲劳流程
 
-| 时间     | 效果                | 文本                        | 原始文本                                                              |
-| -------- | ------------------- | --------------------------- | --------------------------------------------------------------------- |
-| 1:00     | `垃圾混乱度`=5%     | 两人的关系陷入了停滞…       | THE RELATIONSHIP STAGNATES…  garbage becomes a bit messier            |
-| 1:30     | `垃圾混乱度`=15%    | 不安感愈发强烈…             | INSECURITIES GROW STRONGER…  garbage becomes messier                  |
-| 2:00     | `垃圾混乱度`=30%    | {队友}感到被忽视…           | {PARTNER} FEELS NEGLECTED…  garbage becomes much messier              |
-| 2:30     | `垃圾混乱度`=20%    | {自己}的道歉被接受了…？     | {SELF} SUCCESSFULLY APOLOGIZES…?  garbage becomes a bit cleaner       |
-| 3:00     | `垃圾混乱度`=0%     | 一切回归正轨…！             | THINGS ARE BACK TO HOW THEY SHOULD BE…!  garbage becomes much cleaner |
-| 3:30     | `垃圾混乱度`=10%    | 未说出口的话是如此沉重…     | THE WEIGHT OF WORDS UNSPOKEN…  garbage becomes messier                |
-| 4:00     | `垃圾混乱度`=25%    | “你就不能好好听我说吗？”    | "WHY CAN'T YOU JUST LISTEN TO ME?"  garbage becomes much messier      |
-| 4:30     | 复活难度+3级        | “这都是你的错。”            | "THIS IS ALL YOUR FAULT."  revive difficulty increased                |
-| 5:00     | `垃圾混乱度`=10%    | {队友}道了同样的歉…         | {PARTNER} MAKES THE SAME PROMISE AGAIN…  garbage becomes cleaner      |
-| 5:30     | +4行实心垃圾        | “这次不一样了。”            | "THIS TIME WILL BE DIFFERENT."  +4 PERMANENT GARBAGE                  |
-| 6:00     | `垃圾混乱度`=30%    | 有些习惯是无法改变的…       | SOME HABITS CAN'T BE BROKEN…  garbage becomes much messier            |
-| 6:30     | `垃圾混乱度`=40%    | 所有的信任都消逝无踪…       | ALL TRUST HAS WITHERED AWAY…  garbage becomes messier                 |
-| 7:00     | `垃圾混乱度`=50%    | {自己}发出了最后通牒…       | {SELF} SETS AN ULTIMATUM…  garbage becomes messier                    |
-| 7:30     | `垃圾混乱度`=60%    | {队友}思索着ta白费的努力。… | {PARTNER} CONTEMPLATES THEIR WASTED EFFORT…  garbage becomes messier  |
-| 8:00     | +25%受击倍率        | 最后一次痛苦的争吵…         | ONE LAST PAINFUL ARGUMENT…  receive 25% more garbage                  |
-| **8:30** | “禁用复活”          | 永别了。                    | GOODBYE.  you can no longer revive                                    |
-| **9:30** | `垃圾混乱度`=20%    | “想念你”                    | "I MISS YOU"  garbage becomes much cleaner                            |
-| 10:00    | `垃圾混乱度`=10%    | 如果…？                     | WHAT IF…?  garbage becomes a bit cleaner                              |
-| 10:30    | +12行实心垃圾(共16) | …                           | …  +12 PERMANENT LINES                                                |
+| 时间     | 效果                | 文本                        | 原始文本                                                                    |
+| -------- | ------------------- | --------------------------- | --------------------------------------------------------------------------- |
+| 1:00     | `垃圾混乱度`=5%     | 两人的关系陷入了停滞…       | **THE RELATIONSHIP STAGNATES…**<br>garbage becomes a bit messier            |
+| 1:30     | `垃圾混乱度`=15%    | 不安感愈发强烈…             | **INSECURITIES GROW STRONGER…**<br>garbage becomes messier                  |
+| 2:00     | `垃圾混乱度`=30%    | {队友}感到被忽视…           | **{PARTNER} FEELS NEGLECTED…**<br>garbage becomes much messier              |
+| 2:30     | `垃圾混乱度`=20%    | {自己}的道歉被接受了…？     | **{SELF} SUCCESSFULLY APOLOGIZES…?**<br>garbage becomes a bit cleaner       |
+| 3:00     | `垃圾混乱度`=0%     | 一切回归正轨…！             | **THINGS ARE BACK TO HOW THEY SHOULD BE…!**<br>garbage becomes much cleaner |
+| 3:30     | `垃圾混乱度`=10%    | 未说出口的话是如此沉重…     | **THE WEIGHT OF WORDS UNSPOKEN…**<br>garbage becomes messier                |
+| 4:00     | `垃圾混乱度`=25%    | “你就不能好好听我说吗？”    | **"WHY CAN'T YOU JUST LISTEN TO ME?"**<br>garbage becomes much messier      |
+| 4:30     | 复活难度+3级        | “这都是你的错。”            | **"THIS IS ALL YOUR FAULT".**<br>revive difficulty increased                |
+| 5:00     | `垃圾混乱度`=10%    | {队友}道了同样的歉…         | **{PARTNER} MAKES THE SAME PROMISE AGAIN…**<br>garbage becomes cleaner      |
+| 5:30     | +4行实心垃圾        | “这次不一样了。”            | **"THIS TIME WILL BE DIFFERENT."**<br>+4 PERMANENT GARBAGE                  |
+| 6:00     | `垃圾混乱度`=30%    | 有些习惯是无法改变的…       | **SOME HABITS CAN'T BE BROKEN…**<br>garbage becomes much messier            |
+| 6:30     | `垃圾混乱度`=40%    | 所有的信任都消逝无踪…       | **ALL TRUST HAS WITHERED AWAY…**<br>garbage becomes messier                 |
+| 7:00     | `垃圾混乱度`=50%    | {自己}发出了最后通牒…       | **{SELF} SETS AN ULTIMATUM…**<br>garbage becomes messier                    |
+| 7:30     | `垃圾混乱度`=60%    | {队友}思索着ta白费的努力。… | **{PARTNER} CONTEMPLATES THEIR WASTED EFFORT…**<br>garbage becomes messier  |
+| 8:00     | +25%受击倍率        | 最后一次痛苦的争吵…         | **ONE LAST PAINFUL ARGUMENT…**<br>receive 25% more garbage                  |
+| **8:30** | “禁用复活”          | 永别了。                    | **GOODBYE.**<br>you can no longer revive                                    |
+| **9:30** | `垃圾混乱度`=20%    | “想念你”                    | **"I MISS YOU"**<br>garbage becomes much cleaner                            |
+| 10:00    | `垃圾混乱度`=10%    | 如果…？                     | **WHAT IF…?**<br>garbage becomes a bit cleaner                              |
+| 10:30    | +12行实心垃圾(共16) | …                           | **…**<br>+12 PERMANENT LINES                                                |
 
 > 该玩法中`垃圾混乱度`只根据疲劳流程和时间决定，原有的机制全都不管了
 > 获得“禁用复活”buff后，复活任务组将固定变成那一条“做不了”的X级任务
